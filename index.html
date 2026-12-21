@@ -139,6 +139,16 @@
     .hl-pink { color: var(--pink); font-weight: 700; }
     .hl-violet { color: var(--violet); font-weight: 700; }
 
+    /* Keep Question Prompts Crisp & Uncolored (Colors Only in Analysis/Explanations) */
+    .q-text .hl-green,
+    .q-text .hl-gold,
+    .q-text .hl-cyan,
+    .q-text .hl-pink,
+    .q-text .hl-violet {
+      color: inherit !important;
+      font-weight: inherit !important;
+    }
+
     /* Metallic Royal Gold Gradients & Shimmer */
     .gold-text-grad {
       background: linear-gradient(135deg, #ffe7a3 0%, #f2c057 45%, #d6982b 100%);
@@ -374,7 +384,7 @@
       text-decoration: underline;
       text-decoration-thickness: 2px;
       text-underline-offset: 4px;
-      text-decoration-color: var(--gold);
+      text-decoration-color: currentColor;
       font-weight: 700;
     }
     .q-blank {
@@ -5105,7 +5115,9 @@
       }
 
       function renderRecallCards(q) {
-        const revealedArr = state.recallRevealed[q.id] || [false, false];
+        const revealedArr = state.recallRevealed[q.id]
+          ? [...state.recallRevealed[q.id]]
+          : q.activeRecall.map(() => false);
         $('recallProgressBadge').textContent = `${revealedArr.filter(Boolean).length}/${q.activeRecall.length} जाँचा`;
         const grid = $('recallGrid');
         grid.innerHTML = '';
@@ -5121,10 +5133,16 @@
             <div class="text-xs font-bold leading-snug" style="color: var(--text-crisp);">${item.q}</div>
             <div class="recall-ans text-xs font-extrabold leading-snug" style="color: var(--parrot);">${item.a}</div>`;
           card.addEventListener('click', () => {
-            revealedArr[idx] = true;
-            state.recallRevealed[q.id] = revealedArr;
-            renderRecallCards(q);
-            openTapFullscreen(item, 'recall');
+            if (!revealedArr[idx]) {
+              // 1st Tap: Reveal the answer directly inside the card (no fullscreen)
+              AudioEngine.playClick();
+              revealedArr[idx] = true;
+              state.recallRevealed[q.id] = revealedArr;
+              renderRecallCards(q);
+            } else {
+              // 2nd Tap: Open the already-revealed Active Recall card in fullscreen
+              openTapFullscreen(item, 'recall');
+            }
           });
           grid.appendChild(card);
         });
