@@ -739,7 +739,7 @@
           <!-- 1. Large Edge-to-Edge 1-Tap Fullscreen SVG Diagram (No Zoom Buttons) -->
           <div id="analysisSvgWrap" class="hidden -mx-3.5 p-1.5 rounded-xl bg-slate-100/90 dark:bg-[#0a1324] border-y sm:border border-slate-300/80 dark:border-slate-700/70 cursor-pointer transition hover:border-amber-400/60" onclick="openSvgFullscreen()"></div>
 
-          <!-- 1B. Math Formula Box (Shown strictly AFTER answering inside Analysis, never on Question) -->
+          <!-- 1B. Reaction / Equation Box (Never shown for Math questions) -->
           <div id="analysisFormulaBox" class="hidden rounded-xl border-2 border-dashed border-amber-500/55 bg-amber-500/10 py-2.5 px-3 text-center text-[1.02rem] font-extrabold text-amber-900 dark:text-[#fde08d]"></div>
 
           <!-- 2. Lucent-Style Direct Reason (Starts directly with ➢) -->
@@ -1417,9 +1417,7 @@
         id: 9,
         subject: "गणित",
         subTopic: "अनुपात एवं समानुपात",
-        type: "formula",
         question: "दो शहरों के बीच का बस का भाड़ा 5 : 7 के अनुपात में बढ़ाया गया है। भाड़े में हुई वृद्धि का पता लगाएँ, यदि मूल भाड़ा 625 रुपया है।",
-        formulaBox: `वृद्धि = <span class="frac"><span class="num">नया अनुपात − मूल अनुपात</span><span class="den">मूल अनुपात</span></span> × मूल भाड़ा`,
         options: [
           { text: "875 रुपया" },
           { text: "175 रुपया" },
@@ -1455,9 +1453,7 @@
         id: 10,
         subject: "गणित",
         subTopic: "औसत (Average)",
-        type: "formula",
         question: "एक कंपनी का लगातार 11 साल का औसत राजस्व 66 लाख रुपया है। यदि पहले 6 साल का औसत 61 लाख रुपया है और अंतिम 6 वर्षों का औसत 73 लाख रुपया है, तो छठे वर्ष का राजस्व क्या होगा?",
-        formulaBox: `छठा वर्ष = (प्रथम 6 का योग + अंतिम 6 का योग) − कुल 11 का योग`,
         options: [
           { text: "80 लाख रुपया" },
           { text: "76 लाख रुपया" },
@@ -1494,9 +1490,7 @@
         id: 11,
         subject: "गणित",
         subTopic: "बट्टा / छूट (Discount)",
-        type: "formula",
         question: "एक वस्तु पर 30 प्रतिशत छूट की पेशकश की गई है। एक प्रोमो कोड लागू करके ग्राहक 5 प्रतिशत नकद वापसी (Cashback) जीतता है। उसको मिली प्रभावी छूट क्या है?",
-        formulaBox: `प्रभावी छूट = x + y − <span class="frac"><span class="num">x × y</span><span class="den">100</span></span> %`,
         options: [
           { text: "33.5 प्रतिशत" },
           { text: "35.175 प्रतिशत" },
@@ -1520,9 +1514,7 @@
         id: 12,
         subject: "गणित",
         subTopic: "साधारण ब्याज (Simple Interest)",
-        type: "formula",
         question: "7 वर्षों में 8% वार्षिक दर से एक राशि पर 7056 रुपया का साधारण ब्याज बन जाता है। यह राशि (मूलधन) कितनी है?",
-        formulaBox: `मूलधन (P) = <span class="frac"><span class="num">साधारण ब्याज (SI) × 100</span><span class="den">दर (R) × समय (T)</span></span>`,
         options: [
           { text: "12600 रुपया" },
           { text: "15120 रुपया" },
@@ -3575,7 +3567,6 @@
         subject: "गणित",
         subTopic: "क्षेत्रमिति (त्रिभुज व अन्तःवृत्त)",
         question: "एक त्रिभुज का क्षेत्रफल 15 वर्ग सेमी है और इसके अन्तःवृत्त की त्रिज्या 3 सेमी है। इसकी परिधि (परिमाप) कितनी है?",
-        formulaBox: `त्रिभुज का क्षेत्रफल (Δ) = r × s  (जहाँ अर्ध-परिमाप s = <span class="frac"><span class="num">परिमाप</span><span class="den">2</span></span>)`,
         options: [
           { text: "13 सेमी" },
           { text: "20 सेमी" },
@@ -3600,7 +3591,6 @@
         subject: "गणित",
         subTopic: "ठोस ज्यामिति (घन का आयतन)",
         question: "यदि एक घन का पृष्ठीय क्षेत्रफल 5046 cm² है, तो घन का आयतन कितना होगा?",
-        formulaBox: `पृष्ठीय क्षेत्रफल = 6a²   |   घन का आयतन = a³`,
         options: [
           { text: "26189 cm³" },
           { text: "25145 cm³" },
@@ -3641,7 +3631,6 @@
         subject: "गणित",
         subTopic: "त्रिकोणमिति (Trigonometry)",
         question: `यदि A न्यून कोण है एवं sin(90° − A) = <span class="frac"><span class="num">1</span><span class="den">2</span></span> हो, तो cot A + cosec A का संख्यात्मक मान क्या होगा?`,
-        formulaBox: `sin(90° − A) = cos A   |   cot 60° = <span class="frac"><span class="num">1</span><span class="den">√3</span></span>,  cosec 60° = <span class="frac"><span class="num">2</span><span class="den">√3</span></span>`,
         options: [
           { text: "2√3" },
           { text: '<span class="frac"><span class="num">√3</span><span class="den">2</span></span>' },
@@ -4962,14 +4951,14 @@
         svgWrap.classList.remove("hidden");
       } else {
         svgWrap.classList.add("hidden");
-      }
-
-      // 1B. Math Formula Box (Shown ONLY in analysis after answering)
+      // 1B. Reaction / Equation Box (Strictly disabled for Math — clean analysis only)
       const formulaWrap = document.getElementById("analysisFormulaBox");
-      if (q.formulaBox) {
-        formulaWrap.innerHTML = `📐 सूत्र: ${q.formulaBox}`;
+      if (q.formulaBox && q.subject !== "गणित") {
+        const eqLabel = q.subject === "रसायन विज्ञान" ? "⚗️ अभिक्रिया:" : "📌 मुख्य संबंध:";
+        formulaWrap.innerHTML = `${eqLabel} ${q.formulaBox}`;
         formulaWrap.classList.remove("hidden");
       } else {
+        formulaWrap.innerHTML = "";
         formulaWrap.classList.add("hidden");
       }
 
@@ -5843,7 +5832,7 @@
             ${buildRichQuestionHTML(q, q.id)}
             <div class="space-y-2">${optsHtml}</div>
             ${q.svg ? `<div class="-mx-3.5 p-1.5 rounded-xl bg-slate-100 dark:bg-[#0a1324] cursor-pointer" onclick='openSvgFullscreen(this.innerHTML)'>${q.svg}</div>` : ''}
-            ${q.formulaBox ? `<div class="rounded-xl border-2 border-dashed border-amber-500/55 bg-amber-500/10 py-2 px-3 text-center text-[0.98rem] font-extrabold text-amber-900 dark:text-[#fde08d]">📐 सूत्र: ${q.formulaBox}</div>` : ''}
+            ${(q.formulaBox && q.subject !== "गणित") ? `<div class="rounded-xl border-2 border-dashed border-amber-500/55 bg-amber-500/10 py-2 px-3 text-center text-[0.98rem] font-extrabold text-amber-900 dark:text-[#fde08d]">${q.subject === "रसायन विज्ञान" ? "⚗️ अभिक्रिया:" : "📌 मुख्य संबंध:"} ${q.formulaBox}</div>` : ''}
             <div class="analysis-text">${q.directReason}</div>
             <div class="rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-500/45 p-2.5 text-sm font-semibold">
               <span class="font-black text-amber-800 dark:text-[#f6c851]">🎯 परीक्षा पॉइंट:</span> ${q.examPoint}
