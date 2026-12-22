@@ -141,6 +141,19 @@
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 10px 28px rgba(0, 0, 0, 0.35);
     }
 
+    /* Full-Width Unified Book Cover Poster + Frosted On-Cover Entry */
+    .cover-hero-poster {
+      background: linear-gradient(160deg, #0b1930 0%, #102849 52%, #071224 100%);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(246, 200, 81, 0.28);
+    }
+    .cover-glass-entry {
+      background: rgba(7, 17, 34, 0.80);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(246, 200, 81, 0.38);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
     /* Glassy Entry & Oath Cards */
     .edtech-card {
       background: var(--bg-card);
@@ -488,13 +501,22 @@
       <!-- Main Front Content Body -->
       <div class="p-3.5 space-y-3">
 
-        <!-- 1. Pure Book Front Page Cover (All Exam/Set-02 Info is already on the Cover Image) -->
-        <div id="bookCoverContainer" class="edtech-hero-card relative w-full rounded-2xl overflow-hidden border border-amber-400/45 shadow-lg flex items-center justify-center">
-          <img id="bookCoverImg" src="" alt="किताब का फ्रंट पेज"
-            class="hidden w-full max-h-[380px] object-contain bg-[#081224] mx-auto" />
+        <!-- 1. Full-Bleed Hero Book Cover Poster + Unified On-Cover Name & District Entry -->
+        <div id="bookCoverContainer" class="cover-hero-poster relative -mx-3.5 -mt-3.5 z-30 rounded-b-[24px] border-b-2 border-amber-400/55 overflow-visible flex flex-col justify-between">
+          <!-- Ambient Blurred Echo Background (fills poster richly even for wide banners) -->
+          <div class="absolute inset-0 overflow-hidden rounded-b-[24px] pointer-events-none">
+            <div id="bookCoverAmbientBg" class="w-full h-full bg-center bg-cover scale-125 blur-2xl opacity-55 transition-all duration-500"></div>
+            <div class="absolute inset-0 bg-gradient-to-b from-[#061124]/25 via-[#07152c]/58 to-[#060f1f]/95"></div>
+          </div>
+
+          <!-- Top Area: Large Full-Width Cover Image (1-Tap Fullscreen Zoom, Zero Clutter Buttons) -->
+          <div id="bookCoverImgWrap" class="hidden relative z-10 w-full min-h-[195px] flex items-center justify-center px-1.5 pt-2.5 pb-1 cursor-pointer" onclick="openCoverFullscreen()" title="बड़ा देखने के लिए चित्र पर टैप करें">
+            <img id="bookCoverImg" src="" alt="किताब का फ्रंट पेज"
+              class="w-full h-auto max-h-[500px] object-contain mx-auto rounded-xl shadow-[0_8px_24px_rgba(0,0,0,0.45)] ring-1 ring-white/25 transition-all duration-300" />
+          </div>
 
           <!-- Clean Fallback shown automatically until cover.jpg is uploaded on GitHub -->
-          <div id="bookCoverFallback" class="w-full py-6 px-4 flex flex-col items-center justify-center text-center bg-gradient-to-br from-[#0d1f3a] via-[#10294a] to-[#091529]">
+          <div id="bookCoverFallback" class="relative z-10 w-full py-6 px-4 flex flex-col items-center justify-center text-center">
             <div class="w-16 h-16 rounded-2xl border-2 border-amber-400/80 bg-[#0b1930] flex items-center justify-center shadow-[0_0_20px_rgba(246,200,81,0.3)] p-1 mb-2.5">
               <svg viewBox="0 0 100 100" class="w-full h-full" aria-label="बोधि वृक्ष ज्ञान प्रतीक">
                 <defs>
@@ -527,58 +549,63 @@
               GitHub में <code class="text-sky-300 font-bold">cover.jpg</code> अपलोड करते ही किताब का असली फ्रंट पेज यहाँ दिखेगा
             </p>
           </div>
-        </div>
 
-        <!-- 2. Candidate Entry Card (Only Name & District — Clean & Fast) -->
-        <div class="edtech-card rounded-2xl p-3.5 relative z-30">
-          <div class="flex items-center gap-1.5 mb-2.5">
-            <span class="text-amber-500 text-sm">✨</span>
-            <h3 class="text-[0.88rem] font-extrabold text-slate-800 dark:text-white tracking-wide">
-              परीक्षार्थी प्रविष्टि • <span class="font-semibold text-slate-500 dark:text-slate-300">नाम एवं जिला</span>
-            </h3>
-          </div>
-
-          <!-- Name Input with Validated Green Checkmark -->
-          <div class="mb-3">
-            <label for="studentNameInput" class="flex items-center gap-1.5 text-[0.75rem] font-bold text-slate-600 dark:text-slate-300 mb-1.5">
-              <span>👤</span> अपना नाम दर्ज करें
-            </label>
-            <div id="nameInputWrap" class="flex items-center rounded-xl bg-slate-50 dark:bg-[#14223a] border border-slate-300 dark:border-slate-600/80 px-3 py-2.5 transition-all focus-within:border-emerald-500 focus-within:ring-2 focus-within:ring-emerald-500/20">
-              <input id="studentNameInput" type="text" autocomplete="name" placeholder="जैसे: राहुल कुमार सिंह"
-                class="w-full bg-transparent outline-none text-[0.95rem] font-bold text-sky-700 dark:text-[#7dd3fc] placeholder:text-slate-400 dark:placeholder:text-slate-500" />
-              <span id="nameValidBadge" class="w-5 h-5 rounded-full bg-emerald-500 text-white flex items-center justify-center text-[0.68rem] font-black shrink-0 ml-2 opacity-25 transition-all scale-90">
-                ✓
-              </span>
-            </div>
-          </div>
-
-          <!-- District Split Smart Search -->
-          <div class="relative">
-            <label for="districtInput" class="flex items-center gap-1.5 text-[0.75rem] font-bold text-slate-600 dark:text-slate-300 mb-1.5">
-              <span>📍</span> अपना जिला चुनें (38 जिले)
-            </label>
-            <div class="flex items-stretch gap-2">
-              <div class="flex-1 flex items-center rounded-xl bg-slate-50 dark:bg-[#14223a] border border-slate-300 dark:border-slate-600/80 px-3 py-2.5 focus-within:border-emerald-500 focus-within:ring-2 focus-within:ring-emerald-500/20 transition-all">
-                <input id="districtInput" type="text" autocomplete="off" placeholder="मुजफ्फरपुर (MUZAFFARPUR)"
-                  class="w-full bg-transparent outline-none text-[0.9rem] font-bold text-emerald-700 dark:text-[#a3e635] placeholder:text-slate-400 dark:placeholder:text-slate-500" />
-                <button type="button" id="districtChevronBtn" aria-label="जिला सूची खोलें"
-                  class="ml-1.5 text-slate-400 hover:text-amber-400 transition px-0.5 text-sm font-bold">
-                  ⌄
-                </button>
+          <!-- Bottom On-Cover Frosted Glass Overlay: Name & District Directly on the Poster Card -->
+          <div class="relative z-20 px-3 pt-2 pb-3.5">
+            <div class="cover-glass-entry rounded-2xl p-3 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5 min-w-0">
+                  <span class="text-amber-400 text-sm">✨</span>
+                  <h3 class="text-[0.84rem] font-extrabold text-white tracking-wide truncate">
+                    परीक्षार्थी प्रविष्टि • <span class="font-semibold text-amber-200/90">नाम एवं जिला</span>
+                  </h3>
+                </div>
+                <span id="coverLiveNameTag" class="hidden shrink-0 max-w-[46%] px-2 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/60 text-[#fde08d] text-[0.68rem] font-black truncate"></span>
               </div>
 
-              <button type="button" id="districtSearchTrigger"
-                class="shrink-0 flex items-center gap-1.5 rounded-xl bg-slate-100 dark:bg-[#14223a] border border-slate-300 dark:border-slate-600/80 px-2.5 hover:border-amber-400/70 transition active:scale-95">
-                <span class="text-slate-500 dark:text-slate-300 text-sm">🔍</span>
-                <span class="px-2 py-0.5 rounded-md bg-slate-200 dark:bg-[#1d3152] text-[0.72rem] font-bold text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-600/70">
-                  बिहार
-                </span>
-              </button>
-            </div>
+              <!-- Name Input directly on Cover Card with Validated Green Checkmark -->
+              <div>
+                <label for="studentNameInput" class="flex items-center gap-1.5 text-[0.73rem] font-bold text-slate-200 mb-1">
+                  <span>👤</span> अपना नाम दर्ज करें
+                </label>
+                <div id="nameInputWrap" class="flex items-center rounded-xl bg-[#0e1d35]/90 border border-sky-400/35 px-3 py-2.5 transition-all focus-within:border-emerald-400 focus-within:ring-2 focus-within:ring-emerald-400/25">
+                  <input id="studentNameInput" type="text" autocomplete="name" placeholder="जैसे: राहुल कुमार सिंह"
+                    class="w-full min-w-0 bg-transparent outline-none text-[0.94rem] font-bold text-[#7dd3fc] placeholder:text-slate-400" />
+                  <span id="nameValidBadge" class="w-5 h-5 rounded-full bg-emerald-500 text-white flex items-center justify-center text-[0.68rem] font-black shrink-0 ml-2 opacity-25 transition-all scale-90">
+                    ✓
+                  </span>
+                </div>
+              </div>
 
-            <!-- 38 Districts Smart Search Dropdown -->
-            <div id="districtDropdown"
-              class="hidden absolute left-0 right-0 mt-1.5 max-h-56 overflow-y-auto rounded-xl bg-white dark:bg-[#0f1d34] border border-emerald-500/50 shadow-2xl z-50 divide-y divide-slate-200 dark:divide-slate-700/60">
+              <!-- District Split Smart Search directly on Cover Card -->
+              <div class="relative">
+                <label for="districtInput" class="flex items-center gap-1.5 text-[0.73rem] font-bold text-slate-200 mb-1">
+                  <span>📍</span> अपना जिला चुनें (38 जिले)
+                </label>
+                <div class="flex items-stretch gap-2">
+                  <div class="flex-1 min-w-0 flex items-center rounded-xl bg-[#0e1d35]/90 border border-emerald-400/35 px-2.5 py-2.5 focus-within:border-emerald-400 focus-within:ring-2 focus-within:ring-emerald-400/25 transition-all">
+                    <input id="districtInput" type="text" autocomplete="off" placeholder="जिला चुनें (जैसे: पटना)"
+                      class="w-full min-w-0 bg-transparent outline-none text-[0.88rem] font-bold text-[#a3e635] placeholder:text-slate-400" />
+                    <button type="button" id="districtChevronBtn" aria-label="जिला सूची खोलें"
+                      class="ml-1 shrink-0 text-slate-300 hover:text-amber-300 transition px-0.5 text-sm font-bold">
+                      ⌄
+                    </button>
+                  </div>
+
+                  <button type="button" id="districtSearchTrigger"
+                    class="shrink-0 flex items-center gap-1.5 rounded-xl bg-[#0e1d35]/90 border border-slate-500/70 px-2.5 hover:border-amber-400/80 transition active:scale-95">
+                    <span class="text-slate-200 text-sm">🔍</span>
+                    <span class="px-2 py-0.5 rounded-md bg-[#1d3357] text-[0.72rem] font-bold text-white border border-slate-500/70">
+                      बिहार
+                    </span>
+                  </button>
+                </div>
+
+                <!-- 38 Districts Smart Search Dropdown -->
+                <div id="districtDropdown"
+                  class="hidden absolute left-0 right-0 mt-1.5 max-h-56 overflow-y-auto rounded-xl bg-white dark:bg-[#0f1d34] border border-emerald-500/60 shadow-2xl z-50 divide-y divide-slate-200 dark:divide-slate-700/60">
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -1087,6 +1114,8 @@
       // GitHub रिपॉजिटरी के इसी फ़ोल्डर में किताब का कवर 'cover.jpg' नाम से अपलोड करें
       // या सीधा GitHub Raw Image URL (जैसे: https://raw.githubusercontent.com/username/repo/main/cover.jpg) यहाँ डालें
       BOOK_COVER_URL: "./cover.jpg",
+      // "auto" = चौड़ा बैनर व लंबा कवर दोनों बिना कटे साफ़ दिखें; या "contain" / "cover" सेट करें
+      BOOK_COVER_FIT: "auto",
       RADHA_RINGTONE_URL: "./radha.mp3",
       SCOREBOARD_SONG_URL: "./kanha.mp3",
       SHEET_URL: "https://script.google.com/macros/s/AKfycby1YUNc90UgsghyFddPzt_bV9Srl1x9Csoic1apdELad77u2nNDWIwORHD3RSQzdade/exec",
@@ -4341,19 +4370,42 @@
        7. FRONT PAGE INTERACTIONS (NAME CHECK, 38-DISTRICT SEARCH, OATH, DRAFT)
     ============================================================ */
     function initFrontPage() {
-      // Load Book Front Page Cover from GitHub URL / relative path with clean fallback
+      // Load Book Front Page Cover from GitHub URL / relative path with ambient full-bleed framing
       const coverImg = document.getElementById("bookCoverImg");
+      const coverWrap = document.getElementById("bookCoverImgWrap");
+      const coverAmbient = document.getElementById("bookCoverAmbientBg");
       const coverFallback = document.getElementById("bookCoverFallback");
       if (CONFIG.BOOK_COVER_URL && CONFIG.BOOK_COVER_URL.trim() !== "") {
+        const cleanUrl = CONFIG.BOOK_COVER_URL.trim();
         coverImg.onload = () => {
-          coverImg.classList.remove("hidden");
+          coverWrap.classList.remove("hidden");
           coverFallback.classList.add("hidden");
+          if (coverAmbient) {
+            coverAmbient.style.backgroundImage = `url("${cleanUrl.replace(/"/g, '\\"')}")`;
+          }
+          // Adaptive framing: wide landscape banners stay crisp edge-to-edge without cropping text
+          const ratio = coverImg.naturalHeight > 0 ? (coverImg.naturalWidth / coverImg.naturalHeight) : 1;
+          if (CONFIG.BOOK_COVER_FIT === "cover") {
+            coverWrap.classList.remove("px-1.5", "pt-2.5");
+            coverImg.classList.remove("object-contain", "rounded-xl", "max-h-[500px]");
+            coverImg.classList.add("object-cover", "min-h-[240px]", "max-h-[420px]");
+          } else if (ratio <= 1.25) {
+            coverWrap.classList.remove("px-1.5", "pt-2.5");
+            coverWrap.classList.add("px-2.5", "pt-2.5");
+            coverImg.classList.add("max-h-[520px]", "object-contain");
+          } else {
+            // Wide horizontal banner (e.g., PDF header crop) — maximize width cleanly
+            coverWrap.classList.remove("px-2.5");
+            coverWrap.classList.add("px-1", "pt-2");
+            coverImg.classList.add("max-h-[420px]", "object-contain");
+          }
         };
         coverImg.onerror = () => {
-          coverImg.classList.add("hidden");
+          coverWrap.classList.add("hidden");
           coverFallback.classList.remove("hidden");
+          if (coverAmbient) coverAmbient.style.backgroundImage = "";
         };
-        coverImg.src = CONFIG.BOOK_COVER_URL.trim();
+        coverImg.src = cleanUrl;
       }
 
       // Restore saved candidate info
@@ -4408,14 +4460,23 @@
       const val = document.getElementById("studentNameInput").value.trim();
       const badge = document.getElementById("nameValidBadge");
       const wrap = document.getElementById("nameInputWrap");
+      const liveTag = document.getElementById("coverLiveNameTag");
       if (val.length >= 2) {
         badge.classList.remove("opacity-25", "scale-90");
         badge.classList.add("opacity-100", "scale-100", "shadow-[0_0_10px_rgba(16,185,129,0.65)]");
         wrap.classList.add("border-emerald-500/70");
+        if (liveTag) {
+          liveTag.textContent = `🪪 ${val}`;
+          liveTag.classList.remove("hidden");
+        }
       } else {
         badge.classList.add("opacity-25", "scale-90");
         badge.classList.remove("opacity-100", "scale-100", "shadow-[0_0_10px_rgba(16,185,129,0.65)]");
         wrap.classList.remove("border-emerald-500/70");
+        if (liveTag) {
+          liveTag.textContent = "";
+          liveTag.classList.add("hidden");
+        }
       }
     }
 
@@ -4976,6 +5037,21 @@
       AudioEngine.playClick();
       const svgHtml = customSvgHtml || document.getElementById("analysisSvgWrap").innerHTML;
       document.getElementById("svgFullscreenContent").innerHTML = svgHtml;
+      document.getElementById("svgFullscreenModal").classList.remove("hidden");
+    }
+
+    // 1-Tap Fullscreen Book Cover Zoom (Tap anywhere to close)
+    function openCoverFullscreen() {
+      const src = document.getElementById("bookCoverImg").currentSrc || document.getElementById("bookCoverImg").src;
+      if (!src) return;
+      AudioEngine.playClick();
+      const box = document.getElementById("svgFullscreenContent");
+      box.innerHTML = "";
+      const img = document.createElement("img");
+      img.src = src;
+      img.alt = "किताब का फ्रंट पेज (बड़ा दृश्य)";
+      img.className = "w-full max-h-[86vh] object-contain rounded-xl bg-white mx-auto";
+      box.appendChild(img);
       document.getElementById("svgFullscreenModal").classList.remove("hidden");
     }
 
